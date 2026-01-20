@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SnapMini — Foto & Filter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <h1>SnapMini — Fotos mit Filter</h1>
+    <p class="lead">Nur fotografieren — wähle einen Filter (z. B. Hunde-Filter) und drücke "Foto".</p>
+
+    <div class="camera-wrap">
+      <div class="preview">
+        <video id="video" autoplay playsinline></video>
+        <div id="colorOverlay" class="color-overlay" aria-hidden="true"></div>
+        <div id="overlay" class="overlay" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label for="filter">Filter:</label>
+      <select id="filter">
+        <option value="none">Kein Filter</option>
+        <option value="grayscale(1)">Grau</option>
+        <option value="sepia(0.6)">Sepia</option>
+        <option value="contrast(1.2) brightness(1.05)">Kontrast+</option>
+        <option value="saturate(1.6)">Sättigung+</option>
+      </select>
+
+      <label for="funFilter">Fun Filters:</label>
+      <select id="funFilter">
+        <option value="none">Keine</option>
+        <option value="pig">Schwein</option>
+        <option value="dog">Hund</option>
+      </select>
+
+      <label for="color">Farben:</label>
+      <select id="color">
+        <option value="none">Keine</option>
+        <option value="#ff0000">Rot</option>
+        <option value="#00ff00">Grün</option>
+        <option value="#0000ff">Blau</option>
+        <option value="#ffff00">Gelb</option>
+      </select>
+
+      <button id="capture">Foto</button>
+      <a id="downloadLink" class="hidden">Download</a>
+    </div>
+
+    <canvas id="canvas" class="hidden"></canvas>
+    <div id="message" class="hint"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

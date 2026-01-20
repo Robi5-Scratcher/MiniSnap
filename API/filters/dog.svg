@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+  <!-- Simple cartoon dog ears & nose overlay -->
+  <g fill="none" stroke="none">
+    <!-- left ear -->
+    <path d="M140 140 C 70 60, 40 220, 170 250 C 180 160, 150 150, 140 140" fill="#8B5A2B" opacity="0.95"/>
+    <!-- right ear -->
+    <path d="M660 140 C 730 60, 760 220, 630 250 C 620 160, 650 150, 660 140" fill="#8B5A2B" opacity="0.95"/>
+
+    <!-- face highlight (transparent to let video show) -->
+    <ellipse cx="400" cy="330" rx="220" ry="160" fill="rgba(255,255,255,0.02)" />
+
+    <!-- nose -->
+    <ellipse cx="400" cy="380" rx="34" ry="24" fill="#1f1f1f" />
+    <path d="M380 365 C 400 345, 420 345, 440 365" stroke="#1f1f1f" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+    <!-- tongue (optional) -->
+    <path d="M388 400 C 394 430, 406 430, 412 400 Q400 420, 388 400" fill="#e86a78" opacity="0.95"/>
+  </g>
+</svg>

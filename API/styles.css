@@ -1,0 +1,24 @@
+:root{--bg:#0b8a44;--card:#ffffffee;--accent:#063f24}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background:linear-gradient(180deg,var(--bg),#0aa655);color:#042b1a}
+.app{max-width:900px;margin:28px auto;padding:20px}
+h1{margin:0 0 6px;font-size:28px}
+.lead{margin:0 0 14px;color:#e9fff0}
+.camera-wrap{background:rgba(255,255,255,0.04);padding:12px;border-radius:12px}
+.preview{position:relative;width:100%;height:480px;max-height:70vh;background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.overlay{position:absolute;inset:0;pointer-events:none;transform:scaleX(-1);}
+.overlay-item{position:absolute;left:50%;top:50%;width:220px;height:220px;transform-origin:center center;transform:translate(-50%,-50%) rotate(0deg);transition:transform 80ms linear, width 120ms linear, height 120ms linear;pointer-events:none}
+.overlay-item svg,.overlay-item img{width:100%;height:100%;object-fit:contain;display:block}
+.color-overlay{position:absolute;inset:0;pointer-events:none;transform:scaleX(-1);}
+.controls{display:flex;gap:12px;align-items:center;margin-top:12px}
+.controls label{color:#e9fff0}
+select{padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.12)}
+.checkbox{display:inline-flex;align-items:center;gap:6px}
+#capture{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+#downloadLink{background:#ffdb6b;color:#062b14;padding:8px 12px;border-radius:8px;text-decoration:none}
+.hidden{display:none}
+.hint{margin-top:12px;color:#092f1b}
+canvas{display:none}
+
+@media (max-width:640px){.preview{height:320px}.controls{flex-wrap:wrap}}

@@ -1,0 +1,37 @@
+Plan: Add Peer-to-Peer Sharing to MiniSnap
+TL;DR: Build a controlled, school-only network using WebRTC for peer-to-peer communication (screen sharing, image transfer) with a lightweight Node.js signaling server to facilitate connections. This keeps data encrypted between peers, requires no authentication, and stays isolated within your classroom network.
+
+Technology Stack Recommendation
+Frontend Enhancements:
+
+WebRTC – For peer-to-peer screen/image streaming (encrypted, no central storage)
+PeerJS – Simplifies WebRTC connection setup (reduces complexity)
+Socket.io – Lightweight signaling to exchange connection info between peers
+Backend (Minimal):
+
+Node.js + Express – Simple signaling server (~100 lines of code)
+Socket.io – Real-time connection messaging
+No database – Ephemeral, connection-based only
+Deployment:
+
+Local network only – Run on school network via a Raspberry Pi or classroom laptop
+HTTPS not required – HTTP over local network is safe in controlled environment
+Steps
+Set up Node.js signaling server – Create simple Express + Socket.io server to exchange WebRTC offers/answers between peers; no data storage needed.
+
+Add screen capture UI to MiniSnap – Implement getDisplayMedia() API with button to start/stop screen sharing, displaying your screen in browser alongside photo controls.
+
+Implement image/screen streaming over WebRTC – Use PeerJS data channels to send captured photos/screen frames directly between connected peers in real-time.
+
+Build peer discovery interface – Create simple list showing connected classmates; click to send image/start screen share without needing accounts or logins.
+
+Add local network deployment guide – Document how to run signaling server on a shared machine (laptop in classroom) so all peers can connect via http://[server-ip]:3000.
+
+Test peer isolation – Verify that only devices on the same local network can connect (firewall will block external access automatically).
+
+Further Considerations
+Screen sharing vs. image sharing – Do you want both features simultaneously, or toggle between "photo mode" and "screen share mode"? This affects UI layout and bandwidth requirements.
+
+Storage of shared content – Are images/screens stored temporarily on the signaling server for replay, or purely peer-to-peer (lost once connection ends)? Peer-to-peer is simpler and more private.
+
+Peer authentication – Since it's school-only, do you need usernames/names to identify who's sharing, or remain anonymous? Simple name input on connection is sufficient without a database.

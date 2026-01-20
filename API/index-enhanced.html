@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SnapMini — Foto & Filter mit Sharing</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sharing.css">
+</head>
+<body>
+  <main class="app">
+    <div class="app-header">
+      <h1>SnapMini — Fotos mit Filter</h1>
+      <div class="header-controls">
+        <button id="toggleConnectionPanel" class="btn-icon" title="Peer-Verbindungen">👥</button>
+      </div>
+    </div>
+
+    <p class="lead">Nur fotografieren — wähle einen Filter (z. B. Hunde-Filter) und drücke "Foto".</p>
+
+    <div class="main-content">
+      <!-- Left Panel: Camera & Controls -->
+      <div class="camera-section">
+        <div class="camera-wrap">
+          <div class="preview">
+            <video id="video" autoplay playsinline></video>
+            <div id="colorOverlay" class="color-overlay" aria-hidden="true"></div>
+            <div id="overlay" class="overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label for="filter">Filter:</label>
+          <select id="filter">
+            <option value="none">Kein Filter</option>
+            <option value="grayscale(1)">Grau</option>
+            <option value="sepia(0.6)">Sepia</option>
+            <option value="contrast(1.2) brightness(1.05)">Kontrast+</option>
+            <option value="saturate(1.6)">Sättigung+</option>
+          </select>
+
+          <label for="funFilter">Fun Filters:</label>
+          <select id="funFilter">
+            <option value="none">Keine</option>
+            <option value="pig">Schwein</option>
+            <option value="dog">Hund</option>
+          </select>
+
+          <label for="color">Farben:</label>
+          <select id="color">
+            <option value="none">Keine</option>
+            <option value="#ff0000">Rot</option>
+            <option value="#00ff00">Grün</option>
+            <option value="#0000ff">Blau</option>
+            <option value="#ffff00">Gelb</option>
+          </select>
+
+          <button id="capture" class="btn-primary">📸 Foto</button>
+          <button id="screenShare" class="btn-secondary">🖥️ Bildschirm teilen</button>
+          <a id="downloadLink" class="hidden">Download</a>
+        </div>
+      </div>
+
+      <!-- Right Panel: Peer Connection & Sharing -->
+      <aside id="connectionPanel" class="connection-panel hidden">
+        <div class="panel-header">
+          <h2>Verbindungen</h2>
+          <button id="closePanel" class="btn-close">✕</button>
+        </div>
+
+        <div class="connection-setup">
+          <div class="setup-group">
+            <label for="serverUrl">Server URL:</label>
+            <input 
+              id="serverUrl" 
+              type="text" 
+              placeholder="http://localhost:3000"
+              value="http://localhost:3000"
+            />
+            <label for="displayName">Dein Name:</label>
+            <input 
+              id="displayName" 
+              type="text" 
+              placeholder="z.B. Maria"
+              value=""
+            />
+            <button id="connectBtn" class="btn-primary">🔗 Verbinden</button>
+            <button id="disconnectBtn" class="btn-secondary hidden">Trennen</button>
+          </div>
+          <div id="connectionStatus" class="status-indicator disconnected">
+            ⚫ Nicht verbunden
+          </div>
+        </div>
+
+        <div class="peers-section">
+          <h3>Verfügbare Peers</h3>
+          <div id="peersList" class="peers-list">
+            <p class="empty-state">Mit Server verbinden um Peers zu sehen...</p>
+          </div>
+        </div>
+
+        <div class="shared-content-section">
+          <h3>Geteilte Inhalte</h3>
+          <div id="sharedContent" class="shared-content">
+            <p class="empty-state">Noch keine geteilten Inhalte</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <canvas id="canvas" class="hidden"></canvas>
+    <div id="message" class="hint"></div>
+  </main>
+
+  <!-- Remote peer stream viewer -->
+  <div id="remoteStreamModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close">✕</button>
+      <div id="remoteStreamContainer" class="remote-stream-container">
+        <!-- Remote video/screen will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="script.js"></script>
+  <script src="sharing.js"></script>
+</body>
+</html>
